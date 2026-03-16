@@ -1,3 +1,4 @@
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class Musica {
@@ -90,4 +91,8 @@ public class Musica {
         this.avaliacoes = avaliacoes;
     }
     // construtor, getters, setters e toString a implementar
+
+    public void BuscarAvaliacao(){
+
+    }
 }
