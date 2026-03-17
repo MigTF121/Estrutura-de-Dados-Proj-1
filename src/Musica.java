@@ -1,4 +1,6 @@
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 
 public class Musica {
@@ -53,6 +55,7 @@ public class Musica {
         }
         return titulo;
     }
+
     public void setTitulo(String titulo) {
         this.titulo = titulo;
     }
@@ -63,36 +66,55 @@ public class Musica {
         }
         return artista;
     }
+
     public void setArtista(String artista) {
         this.artista = artista;
     }
+
     public String getGenero() {
         if(genero == null){
             System.out.println("Nenhum gênero foi adicionado.");
         }
         return genero;
     }
+
     public void setGenero(String genero) {
         this.genero = genero;
     }
+
     public int getAnoLancamento() {
         if(anoLancamento == 0){
             System.out.println("Ano de lançamento não definido.");
         }
         return anoLancamento;
     }
+
     public void setAnoLancamento(int anoLancamento) {
         this.anoLancamento = anoLancamento;
     }
+
     public ArrayList<Avaliacao> getAvaliacoes() {
         return avaliacoes;
     }
-    public void setAvaliacoes(ArrayList<Avaliacao> avaliacoes) {
-        this.avaliacoes = avaliacoes;
+
+    public void setAvaliacoes(Avaliacao a) {
+        this.avaliacoes.add(a);
     }
+
+
     // construtor, getters, setters e toString a implementar
 
+
+
     public void BuscarAvaliacao(){
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        for(int i = 0; i < avaliacoes.size(); i++){
+
+        }
+
+    }
+
+    public void MediaAvaliacao(){
 
     }
 }

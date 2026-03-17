@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class Avaliacao {
     private String nomeUsuario;
     private double nota;// 0.0 a 10.0
@@ -8,5 +10,7 @@ public class Avaliacao {
         this.nota = nota;
         this.comentario = comentario;
     }
-    // construtor, getters e toString a implementar
 }
+
+
+    // construtor, getters e toString a implementar
