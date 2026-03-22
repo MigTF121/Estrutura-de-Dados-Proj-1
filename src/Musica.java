@@ -1,4 +1,5 @@
 import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
@@ -9,6 +10,7 @@ public class Musica {
     private String genero;
     private int anoLancamento;
     private ArrayList<Avaliacao> avaliacoes;
+
 
 //dedicado a construtores//
     Musica(String titulo, String artista, String genero, int anoLancamento){
@@ -46,8 +48,6 @@ public class Musica {
         this.anoLancamento = 0;
         this.avaliacoes = new ArrayList<>();
     }
-
-
 
     public String getTitulo() {
         if(titulo == null){
@@ -101,10 +101,7 @@ public class Musica {
         this.avaliacoes.add(a);
     }
 
-
-    // construtor, getters, setters e toString a implementar
-
-
+    //dedicado a métodos
 
     public void BuscarAvaliacao(){
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
@@ -116,5 +113,17 @@ public class Musica {
 
     public void MediaAvaliacao(){
 
+    }
+
+    public void adicionarAvaliacao(Avaliacao a){
+        avaliacoes.add(a);
+    }
+
+    @Override
+    public String toString() {
+        return  "Título: "+this.titulo+"\n"+
+                "Artista: "+this.artista+
+                "\nAno: "+this.anoLancamento+
+                "\nGênero: "+ this.genero;
     }
 }

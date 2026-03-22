@@ -1,3 +1,4 @@
+import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -21,13 +22,13 @@ public class Menu {
     public static  void main(String args[]) {
         Scanner input = new Scanner(System.in);
         ArrayList<Musica> musicas = new ArrayList<>();
-        //alternante para menu
-        int altMenu = 0;
-        //---------
-        while(altMenu!=-1) {
+
+        int op;
+
+        do {
             System.out.println("===========================================TrackList — Menu===========================================");
             System.out.println("1. Cadastrar nova musica");
-            System.out.println("2. Avaliar musica (adicionar avaliacao");
+            System.out.println("2. Avaliar musica (adicionar avaliacao)");
             System.out.println("3. Listar todas as musicas");
             System.out.println("4. Busca sequencial por titulo");
             System.out.println("5. Busca binaria por titulo (lista deve estar ordenada)");
@@ -36,23 +37,156 @@ public class Menu {
             System.out.println("8. Exibir media e avaliacoes de uma musica");
             System.out.println("9. Encerrar");
             System.out.println("===========================================");
-            int op = input.nextInt();
+
+            op = input.nextInt();
+            input.nextLine();
 
             switch (op) {
+
                 case 1:
-                        Musica m = new Musica();
-                        System.out.println("Digite o nome do musica: ");
-                        m.setTitulo(input.next());
-                        System.out.println("Digite o genero: ");
-                        m.setGenero(input.next());
-                        System.out.println("Digite o ano de lançamento: ");
-                        m.setAnoLancamento(input.nextInt());
-                        musicas.add(m);
-                        System.out.println("0.Retornar");
-                        System.out.println("1.Encerrar");
+                    Musica m = new Musica();
+
+                    System.out.println("Digite o nome da musica: ");
+                    m.setTitulo(input.nextLine());
+
+                    System.out.println("Digite o nome do artista: ");
+                    m.setArtista(input.nextLine());
+
+                    System.out.println("Digite o genero: ");
+                    m.setGenero(input.nextLine());
+
+                    System.out.println("Digite o ano de lançamento: ");
+                    m.setAnoLancamento(input.nextInt());
+                    input.nextLine();
+
+                    musicas.add(m);//dados temporários
+                    adicionarMusica(m);//dados permanentes
+
+                    System.out.println("Música cadastrada com sucesso!");
+                    break;
+
+                case 2:
+                    if(musicas.isEmpty()){
+                        System.out.println("Nenhuma musica encontrada!");
                     }
+                    for(int i = 0; i < musicas.size(); i++){
+                        System.out.println((i+1)+" - "+ musicas.get(i));
+                    }
+                    System.out.println("Escolha o número da música");
+                    int escolha = input.nextInt();
+                    input.nextLine();
+
+                    Musica escolhaMusica = musicas.get(escolha-1);
+
+                    System.out.println("Seu nome: ");
+                    String nome = input.nextLine();
+
+                    System.out.println("Nota (0 a 10):");
+                    double nota = input.nextDouble();
+                    input.nextLine();
+
+                    System.out.println("Comentário:");
+                    String comentario = input.nextLine();
+
+                    Avaliacao avaliacao = new Avaliacao(nome, nota, comentario);
+
+                    escolhaMusica.adicionarAvaliacao(avaliacao);//dados temporários
+                    adicionarAvaliacao(avaliacao, escolhaMusica);//dados permanentes (txt)
+
+                    System.out.println("Avaliação adicionada com sucesso!");
+                    break;
+
+
+                    case 3:
+                        leitorMusicas();
+                    break;
+
+                case 9:
+                    System.out.println("Encerrando sistema...");
+                    break;
+
+                default:
+                    System.out.println("Opção inválida!");
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+        }
+        //controle de loop
+        while (op != 9);
+        input.close();
+    }
+
+
+
+
+
+
+
+
+
+
+
+    //adicionando métodos
+    public static void adicionarMusica(Musica m) {
+        try (BufferedWriter escritor = new BufferedWriter(new FileWriter("musicas.txt", true))) {
+
+            String linha = m.getTitulo() + ";" +
+                    m.getArtista() + ";" +
+                    m.getGenero() + ";" +
+                    m.getAnoLancamento();
+
+            escritor.write(linha);
+            escritor.newLine();
+
+        } catch (IOException e) {
+            System.out.println("Erro ao salvar");
+        }
+    }
+
+    public static void leitorMusicas(){
+        try(BufferedReader leitor = new BufferedReader(new FileReader("musicas.txt"))){
+            String linha;
+
+            while((linha = leitor.readLine()) != null){
+                String[] dado = linha.split(";");
+
+                if(dado.length >= 4) {
+                    System.out.println("--------------------------------------------------");
+                    System.out.println("Título: " + dado[0]);
+                    System.out.println("Artista: " + dado[1]);
+                    System.out.println("Gênero: " + dado[2]);
+                    System.out.println("Ano de lançamento: " + dado[3]);
+                    System.out.println("--------------------------------------------------");
+                }
             }
         }
+        catch(IOException e){
+            System.out.println("Erro ao ler musicas!");
+        }
+    }
+    public static void adicionarAvaliacao(Avaliacao a, Musica m) {
+        try (BufferedWriter escritor = new BufferedWriter(new FileWriter("avaliações.txt", true))) {
+
+            String linha = m.getTitulo() + ";" +
+                    a.getNomeUsuario() + ";" +
+                    a.getNota() + ";" +
+                    a.getComentario();
+
+            escritor.write(linha);
+            escritor.newLine();
+
+        } catch (IOException e) {
+            System.out.println("Erro ao salvar");
+        }
+    }
 }
-
-
