@@ -46,7 +46,7 @@ public class Menu {
                 case 1:
                     Musica m = new Musica();
 
-                    System.out.println("Digite o nome da musica: ");
+                    System.out.println("Digite o título da musica: ");
                     m.setTitulo(input.nextLine());
 
                     System.out.println("Digite o nome do artista: ");
@@ -96,10 +96,17 @@ public class Menu {
                     System.out.println("Avaliação adicionada com sucesso!");
                     break;
 
-
                     case 3:
                         leitorMusicas();
                     break;
+
+                case 4:
+                    System.out.println("Digite o título que está buscando: ");
+                    String titulo = input.nextLine();
+
+                    BuscaTituloSeq(titulo);
+
+
 
                 case 9:
                     System.out.println("Encerrando sistema...");
@@ -188,5 +195,42 @@ public class Menu {
         } catch (IOException e) {
             System.out.println("Erro ao salvar");
         }
+    }
+
+    public static void BuscaTituloSeq(String titulo){
+       try(BufferedReader leitor = new BufferedReader(new FileReader("musicas.txt"))){
+           String linha;
+           int comparações =0;
+           ArrayList<String[]> dados = new ArrayList<>();
+
+           while((linha = leitor.readLine()) != null){
+               String[] coluna = linha.split(";");
+               dados.add(coluna);
+           }
+
+           boolean encontrado = false;
+
+           for(String[] titulos : dados){
+               if(titulos[0].trim().equalsIgnoreCase(titulo)){
+                   System.out.println("--------------------------------");
+                   System.out.println("Título encontrado!");
+                   System.out.println("Título: "+titulos[0]);
+                   System.out.println("Número de comparações: "+comparações);
+                   System.out.println("--------------------------------");
+                   encontrado = true;
+                   break;
+               }
+               comparações++;
+           }
+           if(!encontrado){
+               System.out.println("--------------------------------");
+               System.out.println("Nenhuma musica encontrada!");
+               System.out.println("--------------------------------");
+           }
+
+       }
+       catch(IOException e){
+           System.out.println("Erro ao buscar musicas!");
+       }
     }
 }
