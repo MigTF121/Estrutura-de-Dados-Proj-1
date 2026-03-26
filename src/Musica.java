@@ -119,6 +119,28 @@ public class Musica {
         avaliacoes.add(a);
     }
 
+    public static void leitorMusicas(){
+        try(BufferedReader leitor = new BufferedReader(new FileReader("musicas.txt"))){
+            String linha;
+
+            while((linha = leitor.readLine()) != null){
+                String[] dado = linha.split(";");
+
+                if(dado.length >= 4) {
+                    System.out.println("--------------------------------------------------");
+                    System.out.println("Título: " + dado[0]);
+                    System.out.println("Artista: " + dado[1]);
+                    System.out.println("Gênero: " + dado[2]);
+                    System.out.println("Ano de lançamento: " + dado[3]);
+                    System.out.println("--------------------------------------------------");
+                }
+            }
+        }
+        catch(IOException e){
+            System.out.println("Erro ao ler musicas!");
+        }
+    }
+
     @Override
     public String toString() {
         return  "Título: "+this.titulo+"\n"+
