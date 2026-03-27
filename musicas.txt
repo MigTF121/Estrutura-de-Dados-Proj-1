@@ -1,2 +1,30 @@
-
-QualquerCoisa;MandoSoura;Rock;2000
+Garota de Ipanema;Tom Jobim;Bossa Nova;1962
+Evidências;Chitãozinho e Xororó;Sertanejo;1990
+My Name Is;Eminem;Hip-Hop;1999
+Bohemian Rhapsody;Queen;Rock;1975
+Billie Jean;Michael Jackson;Pop;1982
+Smells Like Teen Spirit;Nirvana;Rock;1991
+Hotel California;Eagles;Rock;1976
+Imagine;John Lennon;Pop;1971
+Shape of You;Ed Sheeran;Pop;2017
+Someone Like You;Adele;Pop;2011
+Lose Yourself;Eminem;Hip-Hop;2002
+Thinking Out Loud;Ed Sheeran;Pop;2014
+Rolling in the Deep;Adele;Pop;2010
+Uptown Funk;Bruno Mars;Funk;2014
+Blinding Lights;The Weeknd;Pop;2019
+Happier Than Ever;Billie Eilish;Pop;2021
+Stay;Justin Bieber;Pop;2021
+Levitating;Dua Lipa;Pop;2020
+Bad Guy;Billie Eilish;Pop;2019
+Shallow;Lady Gaga;Pop;2018
+Believer;Imagine Dragons;Rock;2017
+Radioactive;Imagine Dragons;Rock;2012
+Thunder;Imagine Dragons;Rock;2017
+Faded;Alan Walker;Eletrônica;2015
+Alone;Alan Walker;Eletrônica;2016
+Levels;Avicii;Eletrônica;2011
+Wake Me Up;Avicii;Eletrônica;2013
+Counting Stars;OneRepublic;Pop;2013
+Apologize;OneRepublic;Pop;2007
+Viva La Vida;Coldplay;Rock;2008

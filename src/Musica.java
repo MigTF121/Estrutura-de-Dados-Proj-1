@@ -103,16 +103,20 @@ public class Musica {
 
     //dedicado a métodos
 
-    public void BuscarAvaliacao(){
-        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
-        for(int i = 0; i < avaliacoes.size(); i++){
-
-        }
-
+    public int getTotalAvaliacoes(){
+        return avaliacoes.size();
     }
 
-    public void MediaAvaliacao(){
+    public double getMediaAvaliacao(){
+        if(avaliacoes.isEmpty()){
+            return 0;
+        }
+        double soma = 0;
+        for(Avaliacao a : avaliacoes){
+            soma += a.getNota();
+        }
 
+        return soma / avaliacoes.size();
     }
 
     public void adicionarAvaliacao(Avaliacao a){
@@ -122,6 +126,7 @@ public class Musica {
     public static void leitorMusicas(){
         try(BufferedReader leitor = new BufferedReader(new FileReader("musicas.txt"))){
             String linha;
+            int contador = 0;
 
             while((linha = leitor.readLine()) != null){
                 String[] dado = linha.split(";");

@@ -1,0 +1,34 @@
+Garota de Ipanema;Lucas;9.5;Clássico atemporal, muito relaxante
+Garota de Ipanema;Ana;10.0;Simplesmente perfeita
+Evidências;Carlos;9.8;Não tem como não cantar junto
+Evidências;Marina;9.5;Emocionante demais
+My Name Is;João;8.5;Muito boa, mas não é a melhor do Eminem
+Bohemian Rhapsody;Fernanda;10.0;Obra-prima do rock
+Bohemian Rhapsody;Rafael;9.9;Complexa e incrível
+Billie Jean;Bruna;9.7;Batida viciante
+Smells Like Teen Spirit;Pedro;9.6;Energia absurda
+Hotel California;Juliana;9.8;Solo de guitarra perfeito
+Imagine;Ricardo;10.0;Mensagem linda
+Shape of You;Patricia;8.7;Boa mas enjoa rápido
+Someone Like You;Camila;9.4;Muito emocionante
+Lose Yourself;André;9.8;Motivadora demais
+Lose Yourself;Bruno;9.6;Uma das melhores já feitas
+Thinking Out Loud;Beatriz;9.2;Muito romântica
+Rolling in the Deep;Larissa;9.3;Voz incrível
+Uptown Funk;Gustavo;9.0;Muito animada
+Blinding Lights;Renato;9.4;Estilo anos 80 perfeito
+Happier Than Ever;Sofia;9.1;Começa calma e explode
+Stay;Diego;8.5;Boa mas repetitiva
+Levitating;Isabela;9.2;Muito divertida
+Bad Guy;Thiago;8.9;Diferente e interessante
+Shallow;Carla;9.6;Performance incrível
+Believer;Felipe;9.3;Muito energética
+Radioactive;Vinicius;9.4;Som único
+Thunder;Eduardo;8.8;Boa mas inferior a outras
+Faded;Aline;9.5;Muito marcante
+Alone;Roberto;9.0;Boa eletrônica
+Levels;Marcelo;9.8;Clássico da eletrônica
+Wake Me Up;Daniela;9.7;Mistura perfeita de estilos
+Counting Stars;Paulo;9.2;Muito boa
+Apologize;Vanessa;9.3;Triste e bonita
+Viva La Vida;Fernando;9.8;Incrível do começo ao fim

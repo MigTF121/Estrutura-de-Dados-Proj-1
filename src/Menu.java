@@ -21,8 +21,8 @@ public class Menu {
     // ===========================================
     public static  void main(String args[]) {
         Scanner input = new Scanner(System.in);
-        ArrayList<Musica> musicas = new ArrayList<>();
-
+        ArrayList<Musica> musicas = carregarMusicas();
+        carregarAvaliacoes(musicas);
         int op;
 
         do {
@@ -60,23 +60,26 @@ public class Menu {
                     input.nextLine();
 
                     musicas.add(m);//dados temporários
-                    adicionarMusica(m);//dados permanentes
+                    adicionarMusica(m);//dados permanentes (txt)
 
                     System.out.println("Música cadastrada com sucesso!");
                     break;
 
                 case 2:
-                    if(musicas.isEmpty()){
-                        System.out.println("Nenhuma musica encontrada!");
-                    }
                     for(int i = 0; i < musicas.size(); i++){
-                        System.out.println((i+1)+" - "+ musicas.get(i));
+                        System.out.println((i+1)+" - "+ musicas.get(i).getTitulo());
                     }
                     System.out.println("Escolha o número da música");
                     int escolha = input.nextInt();
                     input.nextLine();
 
+                    if(escolha < 1 || escolha > musicas.size()){
+                        System.out.println("Escolha inválida!");
+                        break;
+                    }
+
                     Musica escolhaMusica = musicas.get(escolha-1);
+
 
                     System.out.println("Seu nome: ");
                     String nome = input.nextLine();
@@ -97,7 +100,7 @@ public class Menu {
                     break;
 
                     case 3:
-                        leitorMusicas();
+                        Musica.leitorMusicas();
                     break;
 
                 case 4:
@@ -112,6 +115,24 @@ public class Menu {
                     System.out.println("Digite o título que está buscando: ");
                     String titulo1 = input.nextLine();
                     BuscaTituloBinaria(titulo1);
+                    break;
+
+
+                case 6:
+                    System.out.println("Digite o gênero musical que busca: ");
+                    String genero = input.nextLine();
+                    buscarGênero(genero);
+                    break;
+
+                case 7:
+                    rankingAvaliacoes(musicas);
+                    break;
+
+                case 8:
+                    System.out.println("Digite o título que procura: ");
+                    String titulo2 = input.nextLine();
+                    exibirMediaEAvaliacoes(titulo2);
+                    break;
 
                 case 9:
                     System.out.println("Encerrando sistema...");
@@ -149,6 +170,57 @@ public class Menu {
 
 
     //adicionando métodos
+    public static ArrayList<Musica> carregarMusicas(){
+        ArrayList<Musica> musicas = new ArrayList<>();
+
+        try(BufferedReader leitor = new BufferedReader(new FileReader("musicas.txt"))){
+            String linha;
+
+            while((linha = leitor.readLine()) != null){
+                String[] dados = linha.split(";");
+
+                Musica m = new Musica();
+                m.setTitulo(dados[0]);
+                m.setArtista(dados[1]);
+                m.setGenero(dados[2]);
+                m.setAnoLancamento(Integer.parseInt(dados[3]));
+
+                musicas.add(m);
+            }
+
+        } catch(IOException e){
+            System.out.println("Erro!");
+        }
+
+        return musicas;
+    }
+
+    public static void carregarAvaliacoes(ArrayList<Musica> musicas){
+        try(BufferedReader leitor = new BufferedReader(new FileReader("avaliações.txt"))){
+
+            String linha;
+
+            while((linha = leitor.readLine()) != null){
+                String[] dados = linha.split(";");
+
+                String titulo = dados[0];
+                String nome = dados[1];
+                double nota = Double.parseDouble(dados[2]);
+                String comentario = dados[3];
+
+                // procura a música correspondente
+                for(Musica m : musicas){
+                    if(m.getTitulo().equalsIgnoreCase(titulo)){
+                        m.adicionarAvaliacao(new Avaliacao(nome, nota, comentario));
+                        break;
+                    }
+                }
+            }
+
+        } catch(IOException e){
+            System.out.println("Erro ao carregar avaliações!");
+        }
+    }
     public static void adicionarMusica(Musica m) {
         try (BufferedWriter escritor = new BufferedWriter(new FileWriter("musicas.txt", true))) {
 
@@ -165,27 +237,6 @@ public class Menu {
         }
     }
 
-    public static void leitorMusicas(){
-        try(BufferedReader leitor = new BufferedReader(new FileReader("musicas.txt"))){
-            String linha;
-
-            while((linha = leitor.readLine()) != null){
-                String[] dado = linha.split(";");
-
-                if(dado.length >= 4) {
-                    System.out.println("--------------------------------------------------");
-                    System.out.println("Título: " + dado[0]);
-                    System.out.println("Artista: " + dado[1]);
-                    System.out.println("Gênero: " + dado[2]);
-                    System.out.println("Ano de lançamento: " + dado[3]);
-                    System.out.println("--------------------------------------------------");
-                }
-            }
-        }
-        catch(IOException e){
-            System.out.println("Erro ao ler musicas!");
-        }
-    }
     public static void adicionarAvaliacao(Avaliacao a, Musica m) {
         try (BufferedWriter escritor = new BufferedWriter(new FileWriter("avaliações.txt", true))) {
 
@@ -326,80 +377,80 @@ public class Menu {
     }
     }
 
-    public static void rankingAvaliacoes(){
-        try{
-            BufferedReader leitorAvaliacoes = new BufferedReader(new FileReader("avaliações.txt"));
+
+    public static void rankingAvaliacoes(ArrayList<Musica> musicas){
+
+        musicas.sort((a, b) -> Double.compare(
+                b.getMediaAvaliacao(),
+                a.getMediaAvaliacao()
+        ));
+
+        System.out.println("\n-========-= Ranking =-========-\n");
+
+        int limite = Math.min(10, musicas.size());
+
+        for(int i = 0; i < limite; i++){
+            Musica m = musicas.get(i);
+
+            System.out.println("\n" + (i+1) + "º LUGAR 🏆");
+            System.out.println("Título   : " + m.getTitulo());
+            System.out.println("Artista  : " + m.getArtista());
+            System.out.println("Gênero   : " + m.getGenero());
+            System.out.println("Média    : " + String.format("%.2f", m.getMediaAvaliacao()));
+            System.out.println("Avaliações: " + m.getAvaliacoes().size());
+            System.out.println("---------------------------------------------");
+        }
+
+        if(musicas.size() < 10){
+            System.out.println("\nMenos de 10 músicas cadastradas.");
+        }
+
+        System.out.println("=============================================\n");
+    }
+
+    public static void exibirMediaEAvaliacoes(String tituloBuscado){
+        try(BufferedReader leitor = new BufferedReader(new FileReader("avaliações.txt"))){
+
             String linha;
+            double soma = 0;
+            int qtd = 0;
+            boolean encontrado = false;
 
-            ArrayList<String[]> dados = new ArrayList<>();
-            ArrayList<String[]> ranking = new ArrayList<>();
+            System.out.println("====== AVALIAÇÕES ======");
 
-            // Ler arquivo
-            while((linha = leitorAvaliacoes.readLine()) != null){
-                String[] coluna = linha.split(";");
-                dados.add(coluna);
-            }
+            while((linha = leitor.readLine()) != null){
+                String[] dados = linha.split(";");
 
-            // 🔥 Agrupar por música (soma + quantidade)
-            for(String[] ranks : dados){
-                String titulo = ranks[0];
-                double nota = Double.parseDouble(ranks[2]);
+                String titulo = dados[0];
+                String nome = dados[1];
+                double nota = Double.parseDouble(dados[2]);
+                String comentario = dados[3];
 
-                boolean achou = false;
+                if(titulo.equalsIgnoreCase(tituloBuscado)){
+                    System.out.println("-------------------------");
+                    System.out.println("Usuário: " + nome);
+                    System.out.println("Nota: " + nota);
+                    System.out.println("Comentário: " + comentario);
 
-                for(String[] r : ranking){
-                    if(r[0].equalsIgnoreCase(titulo)){
-                        double soma = Double.parseDouble(r[1]) + nota;
-                        int qtd = Integer.parseInt(r[2]) + 1;
-
-                        r[1] = String.valueOf(soma);
-                        r[2] = String.valueOf(qtd);
-
-                        achou = true;
-                        break;
-                    }
-                }
-
-                if(!achou){
-                    ranking.add(new String[]{titulo, String.valueOf(nota), "1"});
+                    soma += nota;
+                    qtd++;
+                    encontrado = true;
                 }
             }
 
-            // 📊 Calcular média
-            for(String[] r : ranking){
-                double soma = Double.parseDouble(r[1]);
-                int qtd = Integer.parseInt(r[2]);
-
+            if(encontrado){
                 double media = soma / qtd;
-                r[1] = String.valueOf(media); // agora vira média
+
+                System.out.println("=========================");
+                System.out.println("Média da música: " + media);
+                System.out.println("Total de avaliações: " + qtd);
+                System.out.println("=========================");
+            } else {
+                System.out.println("Nenhuma avaliação encontrada para essa música.");
             }
-
-            // 🔽 Ordenar (maior → menor)
-            ranking.sort((a, b) -> Double.compare(
-                    Double.parseDouble(b[1]),
-                    Double.parseDouble(a[1])
-            ));
-
-            // 🏆 Mostrar TOP 10
-            System.out.println("====== RANKING ======");
-
-            int limite = Math.min(10, ranking.size());
-
-            for(int i = 0; i < limite; i++){
-                System.out.println((i+1) + "º lugar");
-                System.out.println("Título: " + ranking.get(i)[0]);
-                System.out.println("Média: " + ranking.get(i)[1]);
-                System.out.println("---------------------");
-            }
-
-            if(ranking.size() < 10){
-                System.out.println("Menos de 10 músicas cadastradas.");
-            }
-
-            leitorAvaliacoes.close();
 
         } catch(IOException e){
-            System.out.println("Erro ao gerar ranking!");
+            System.out.println("Erro ao ler avaliações!");
         }
     }
 }
